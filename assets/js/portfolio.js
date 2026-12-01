@@ -102,8 +102,6 @@ function formatMonth(dateString) {
     return date.toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' });
 }
 function generateProjectCard(project, index) {
-    const categoryInfo = portfolioData?.categories?.[project.category];
-    const categoryIcon = categoryInfo?.icon ?? 'fas fa-folder';
     const categoryClass = CATEGORY_CLASSES[project.category] ?? 'category--personnel';
     const language = project.language && project.language !== 'Other' ? project.language : '';
     const langColor = LANGUAGE_COLORS[language];
@@ -129,9 +127,7 @@ function generateProjectCard(project, index) {
     <article class="project-card" data-category="${escapeHtml(project.category)}" style="${style}">
       <div class="project-top">
         <span class="project-lang">${escapeHtml(language || 'Code')}</span>
-        <span class="project-cat ${categoryClass}">
-          <i class="${escapeHtml(categoryIcon)}" aria-hidden="true"></i> ${escapeHtml(project.category)}
-        </span>
+        <span class="project-cat ${categoryClass}">${escapeHtml(project.category)}</span>
       </div>
       <h3 class="project-title">
         <a href="${escapeHtml(project.github)}" target="_blank" rel="noopener noreferrer">${escapeHtml(project.title)}</a>

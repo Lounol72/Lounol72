@@ -129,7 +129,7 @@
     {
       "id": "github-ICPocket",
       "title": "ICPocket",
-      "description": "ICPocket est un jeu \"Pokemon-like\" développé par des étudiants passionnés de cet univers. Nous venons de l'Université du Mans. Plongez dans un univers unique où la programmation rencontre l'aventure !",
+      "description": "Jeu Pokémon-like en C/SDL2, développé en équipe à l'Université du Mans.",
       "category": "Université",
       "image": "data:image/svg+xml;base64,CiAgICA8c3ZnIHdpZHRoPSIzNTAiIGhlaWdodD0iMjUwIiB2aWV3Qm94PSIwIDAgMzUwIDI1MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgICAgPHJlY3Qgd2lkdGg9IjM1MCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNGM0Y0RjYiLz4KICAgICAgPHJlY3QgeD0iNTAiIHk9IjUwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjE1MCIgcng9IjgiIGZpbGw9IiM2QjcyODAiIG9wYWNpdHk9IjAuMSIvPgogICAgICA8Y2lyY2xlIGN4PSIxNzUiIGN5PSIxMjUiIHI9IjMwIiBmaWxsPSIjNkI3MjgwIiBvcGFjaXR5PSIwLjMiLz4KICAgICAgPHRleHQgeD0iMTc1IiB5PSIxMzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzZCNzI4MCIgZm9udC13ZWlnaHQ9ImJvbGQiPkM8L3RleHQ+CiAgICA8L3N2Zz4KICA=",
       "technologies": [
@@ -275,7 +275,7 @@
     },
     "totalStars": 1,
     "totalForks": 0,
-    "lastUpdated": "2026-11-29",
+    "lastUpdated": "2026-12-01",
     "userStats": {
       "totalRepos": 9,
       "totalStars": 1,
@@ -284,7 +284,7 @@
     }
   },
   "metadata": {
-    "generatedAt": "2026-11-29T09:59:43.122Z",
+    "generatedAt": "2026-12-01T15:40:54.953Z",
     "generatedBy": "GitHub Scripts",
     "source": "GitHub API",
     "username": "Lounol72"

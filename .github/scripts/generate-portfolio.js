@@ -36,6 +36,7 @@ const CUSTOM_DESCRIPTIONS = {
   'SkyBeat': 'Application de visualisation musicale avec analyse de spectre audio en temps réel, développée en TypeScript.',
   'JaiCCv1': 'Fork de GCC qui compte les erreurs de compilation et affiche des mèmes au-delà d\'un seuil — pour rendre le débogage un peu moins douloureux.',
   'ChessBot': 'Bot d\'échecs en Java implémentant l\'algorithme Minimax avec élagage alpha-bêta. Profondeur de recherche configurable.',
+  'ICPocket': 'Jeu Pokémon-like en C/SDL2, développé en équipe à l\'Université du Mans.',
   'ICPocket-java': 'Portage Java du projet ICPocket avec une interface JavaFX améliorée. Version académique du jeu Pokémon-like.',
   'Projet_Cpp': 'Exploration des concepts avancés du C++ : programmation orientée objet, templates, et STL.',
   'Shooter2D': 'Jeu de tir 2D développé avec Pygame. Système de vagues d\'ennemis progressives et gestion des scores.',
