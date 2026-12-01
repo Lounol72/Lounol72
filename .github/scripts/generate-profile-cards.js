@@ -412,18 +412,20 @@ async function main() {
   if (privateRepos === 0) console.log('ℹ️ Aucun dépôt privé visible : la carte des langages ne couvre que les dépôts publics.');
 }
 
-// Écrit les 53 dernières semaines (du lundi au jour courant) : uniquement des nombres par jour, aucun nom de dépôt
+// Écrit les 53 dernières semaines (du lundi au jour courant) : uniquement des nombres par jour, aucun nom de dépôt.
+// `days` : paires [AAAA-MM-JJ, nombre] triées, telles que renvoyées par fetchCalendarDays
 function writeContributions(days) {
+  const countsByDay = new Map(days);
   const isoDay = (date) => date.toISOString().slice(0, 10);
   const today = isoDay(new Date());
-  const last = [...days.keys()].filter((day) => day <= today).sort().pop() ?? today;
+  const last = days.map(([day]) => day).filter((day) => day <= today).pop() ?? today;
   const end = new Date(`${last}T00:00:00Z`);
   const start = new Date(end);
   start.setUTCDate(end.getUTCDate() - ((end.getUTCDay() + 6) % 7) - (CONTRIBUTION_WEEKS - 1) * 7);
 
   const counts = [];
   for (const day = new Date(start); day <= end; day.setUTCDate(day.getUTCDate() + 1)) {
-    counts.push(days.get(isoDay(day)) ?? 0);
+    counts.push(countsByDay.get(isoDay(day)) ?? 0);
   }
 
   const data = { start: isoDay(start), end: last, total: counts.reduce((sum, n) => sum + n, 0), days: counts };
