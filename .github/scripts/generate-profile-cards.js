@@ -14,6 +14,9 @@ const USERNAME = process.env.USERNAME || 'Lounol72';
 const TOKEN = process.env.PROFILE_CARDS_TOKEN || process.env.GITHUB_TOKEN;
 const OUTPUT_DIR = path.resolve(process.cwd(), 'profile');
 const SINCE = process.env.SINCE ? new Date(process.env.SINCE) : null;
+// Calendrier d'activité affiché sur le site (lu par src/ts/contributions.ts)
+const CONTRIBUTIONS_FILE = path.resolve(process.cwd(), 'data', 'contributions.json');
+const CONTRIBUTION_WEEKS = 53;
 
 // Langages ignorés dans la carte (fichiers générés ou annexes)
 const EXCLUDED_LANGUAGES = ['Makefile', 'CMake', 'Dockerfile', 'Batchfile', 'Shell', 'PowerShell'];
@@ -399,12 +402,34 @@ async function main() {
   fs.writeFileSync(path.join(OUTPUT_DIR, 'stats.svg'), renderStats(profile, totalLastYear));
   fs.writeFileSync(path.join(OUTPUT_DIR, 'langs.svg'), renderLanguages(languages));
   fs.writeFileSync(path.join(OUTPUT_DIR, 'streak.svg'), renderStreak(streaks));
+  const contributions = writeContributions(days);
 
   console.log(`✅ Cartes générées dans profile/ (${profile.repositories.nodes.length} dépôts dont ${privateRepos} privés lus)`);
   console.log(`📊 ${totalLastYear} contributions sur 12 mois, ${streaks.total} au total`);
+  console.log(`🗓️ data/contributions.json : ${contributions.total} contributions du ${contributions.start} au ${contributions.end}`);
   console.log(`🔥 Série actuelle ${streaks.current.length} j, plus longue ${streaks.longest.length} j`);
   console.log(`🧑‍💻 ${languages.map((l) => `${l.name} ${l.percent.toFixed(1)}%`).join(', ')}`);
   if (privateRepos === 0) console.log('ℹ️ Aucun dépôt privé visible : la carte des langages ne couvre que les dépôts publics.');
+}
+
+// Écrit les 53 dernières semaines (du lundi au jour courant) : uniquement des nombres par jour, aucun nom de dépôt
+function writeContributions(days) {
+  const isoDay = (date) => date.toISOString().slice(0, 10);
+  const today = isoDay(new Date());
+  const last = [...days.keys()].filter((day) => day <= today).sort().pop() ?? today;
+  const end = new Date(`${last}T00:00:00Z`);
+  const start = new Date(end);
+  start.setUTCDate(end.getUTCDate() - ((end.getUTCDay() + 6) % 7) - (CONTRIBUTION_WEEKS - 1) * 7);
+
+  const counts = [];
+  for (const day = new Date(start); day <= end; day.setUTCDate(day.getUTCDate() + 1)) {
+    counts.push(days.get(isoDay(day)) ?? 0);
+  }
+
+  const data = { start: isoDay(start), end: last, total: counts.reduce((sum, n) => sum + n, 0), days: counts };
+  fs.mkdirSync(path.dirname(CONTRIBUTIONS_FILE), { recursive: true });
+  fs.writeFileSync(CONTRIBUTIONS_FILE, `${JSON.stringify(data)}\n`);
+  return data;
 }
 
 main().catch((error) => {

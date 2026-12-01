@@ -1,7 +1,8 @@
 name: Update Profile Cards
 
-# Régénère les cartes de statistiques du README de profil (profile/*.svg),
-# uniquement si le compte a commité depuis leur dernière mise à jour
+# Régénère les cartes de statistiques du README de profil (profile/*.svg) et le
+# calendrier d'activité du site (data/contributions.json), uniquement si le compte
+# a commité depuis leur dernière mise à jour
 on:
   schedule:
     - cron: '30 3 * * *'  # Vérification chaque jour à 3h30 UTC
@@ -13,7 +14,8 @@ on:
         default: false
 
 permissions:
-  contents: write  # Nécessaire pour pousser profile/
+  contents: write  # Nécessaire pour pousser profile/ et data/contributions.json
+  actions: write   # Nécessaire pour relancer le déploiement du site
 
 concurrency:
   group: profile-cards
@@ -50,9 +52,20 @@ jobs:
       run: node .github/scripts/generate-profile-cards.js
 
     - name: Commit and push changes
+      id: commit
       run: |
         git config --local user.email "action@github.com"
         git config --local user.name "GitHub Action"
-        git add profile/
-        git diff --staged --quiet || git commit -m "📊 Update profile cards [skip ci]"
+        git add profile/ data/contributions.json
+        if git diff --staged --quiet; then exit 0; fi
+        site_changed=$(git diff --staged --quiet -- data/contributions.json && echo false || echo true)
+        git commit -m "📊 Update profile cards [skip ci]"
         git push
+        echo "site_changed=$site_changed" >> "$GITHUB_OUTPUT"
+
+    # Un push fait avec GITHUB_TOKEN ne déclenche aucun workflow : on lance le déploiement à la main
+    - name: Deploy site
+      if: steps.commit.outputs.site_changed == 'true'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: gh workflow run deploy-static.yml --ref main

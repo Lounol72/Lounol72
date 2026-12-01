@@ -180,6 +180,9 @@
                     <dl id="github-stats" class="gh-stats" aria-label="Statistiques GitHub"></dl>
                 </header>
 
+                <!-- Calendrier d'activité chargé dynamiquement depuis data/contributions.json -->
+                <figure id="github-activity" class="activity"></figure>
+
                 <div class="portfolio-filters" role="group" aria-label="Filtrer les projets par catégorie">
                     <button class="filter active" type="button" data-filter="all" aria-pressed="true">
                         Tous <span class="filter-count" id="count-all">0</span>
@@ -243,5 +246,6 @@
     <script type="module" src="assets/js/main.js"></script>
     <script type="module" src="assets/js/portfolio.js"></script>
     <script type="module" src="assets/js/github-integration.js"></script>
+    <script type="module" src="assets/js/contributions.js"></script>
 </body>
 </html>

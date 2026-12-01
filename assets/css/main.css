@@ -648,6 +648,106 @@ p {
   font-size: 0.75rem;
 }
 
+/* Calendrier d'activité GitHub */
+.activity {
+  margin: 0 0 40px;
+  padding: 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.activity:empty {
+  display: none;
+}
+
+.activity-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 20px;
+}
+
+.activity-total {
+  color: var(--fg-muted);
+  font-size: 0.9375rem;
+}
+
+.activity-total strong {
+  color: var(--fg);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.activity-legend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.activity-legend .activity-cell {
+  width: 12px;
+}
+
+.activity-legend .activity-cell:first-child {
+  margin-left: 4px;
+}
+
+.activity-legend .activity-cell:last-child {
+  margin-right: 4px;
+}
+
+.activity-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.activity-graph {
+  display: grid;
+  grid-template-columns: auto repeat(53, minmax(10px, 1fr));
+  grid-template-rows: auto repeat(7, auto);
+  gap: 4px;
+  min-width: 720px;
+}
+
+.activity-month,
+.activity-weekday {
+  color: var(--fg-faint);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.activity-month {
+  grid-row: 1;
+  padding-bottom: 4px;
+}
+
+.activity-weekday {
+  grid-column: 1;
+  align-self: center;
+  padding-right: 8px;
+  line-height: 1;
+}
+
+.activity-cell {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+.activity-cell[data-level='1'] { background: color-mix(in srgb, var(--accent) 28%, var(--card)); }
+.activity-cell[data-level='2'] { background: color-mix(in srgb, var(--accent) 52%, var(--card)); }
+.activity-cell[data-level='3'] { background: color-mix(in srgb, var(--accent) 76%, var(--card)); }
+.activity-cell[data-level='4'] { background: var(--accent); }
+
 .portfolio-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1289,7 +1389,8 @@ p {
     font-size: 0.75rem;
   }
 
-  .project-card {
+  .project-card,
+  .activity {
     padding: 20px;
   }
 

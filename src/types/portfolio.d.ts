@@ -74,6 +74,18 @@ export interface GitHubData {
   meta?: Record<string, unknown>;
 }
 
+/** data/contributions.json, généré par .github/scripts/generate-profile-cards.js */
+export interface ContributionsData {
+  /** Premier jour (un lundi), AAAA-MM-JJ */
+  start: string;
+  /** Dernier jour inclus, AAAA-MM-JJ */
+  end: string;
+  /** Somme de `days` */
+  total: number;
+  /** Nombre de contributions par jour, à partir de `start` */
+  days: number[];
+}
+
 declare class GitHubIntegration {
   init(): Promise<void>;
   refresh(): Promise<void>;
