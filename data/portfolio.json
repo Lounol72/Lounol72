@@ -13,10 +13,21 @@
       "demo": null,
       "stars": 0,
       "forks": 0,
-      "lastUpdated": "2026-11-11",
+      "lastUpdated": "2026-12-11",
       "status": "active",
       "year": 2026,
-      "topics": [],
+      "topics": [
+        "cmake",
+        "cmakelists",
+        "cpp",
+        "cpp20",
+        "deep-learning",
+        "educational",
+        "fashion-mnist",
+        "from-scratch",
+        "learning-project",
+        "linear-algebra"
+      ],
       "language": "C++",
       "archived": false,
       "fork": false
@@ -275,7 +286,7 @@
     },
     "totalStars": 1,
     "totalForks": 0,
-    "lastUpdated": "2026-12-06",
+    "lastUpdated": "2026-12-13",
     "userStats": {
       "totalRepos": 9,
       "totalStars": 1,
@@ -284,7 +295,7 @@
     }
   },
   "metadata": {
-    "generatedAt": "2026-12-06T10:03:07.523Z",
+    "generatedAt": "2026-12-13T15:43:38.577Z",
     "generatedBy": "GitHub Scripts",
     "source": "GitHub API",
     "username": "Lounol72"
